@@ -11,6 +11,50 @@ const EDUCATION: EducationItem[] = [
 
 const EXPERIENCE: ExperienceItem[] = [
 	{
+		company: 'Muthmer Capital',
+		companyUrl: 'https://www.muthmercapital.com/',
+		location: 'Egypt, Giza (Sheikh Zayed)',
+		roles: [
+			{
+				role: 'Full-Stack Developer',
+				type: 'Full-Time',
+				from: '08/2026',
+				to: 'Present',
+				description:
+					'Building a stock research platform for the Saudi market with Next.js, NestJS and Kafka. I work on the backend services, the investor app and the admin dashboard.',
+			},
+		],
+	},
+	{
+		company: 'Shaghafna - شغفنا',
+		companyUrl: 'https://shaghafna.com/',
+		location: 'Egypt',
+		roles: [
+			{
+				role: 'Senior Full-Stack Developer',
+				type: 'Part-Time',
+				from: '10/2026',
+				to: 'Present',
+				description:
+					'I build the backend of a platform where people show a project or a talent and get offers from investors and companies. I also work on the web app and the admin area.',
+			},
+		],
+	},
+	{
+		company: 'Cairo Tech',
+		location: 'Egypt, Cairo',
+		roles: [
+			{
+				role: 'Full-Stack Developer',
+				type: 'Part-Time',
+				from: '10/2024',
+				to: '01/2027',
+				description:
+					'I own the frontends of the company\'s staffing, SMS marketing and legal AI products, built with Next.js, TypeScript and Apollo GraphQL. I also work with the team on backend design and APIs.',
+			},
+		],
+	},
+	{
 		company: 'Dynamic Business Solution',
 		companyUrl: 'https://dynamiceg.com/',
 		location: 'Egypt, Cairo',
@@ -19,9 +63,9 @@ const EXPERIENCE: ExperienceItem[] = [
 				role: 'Senior Software Engineer',
 				type: 'Full-Time',
 				from: '10/2025',
-				to: 'Present',
+				to: '07/2026',
 				description:
-					'Leading frontend architecture and mentoring junior developers. Focused on clean architecture, reusable components, and performance optimization across ERP, HR, POS, and Logistics platforms.',
+					'Led the frontend and mentored junior developers. Worked on the ERP, HR, POS and logistics platforms, mostly on code structure, shared components and speed.',
 			},
 			{
 				role: 'Software Engineer',
@@ -29,22 +73,7 @@ const EXPERIENCE: ExperienceItem[] = [
 				from: '10/2023',
 				to: '09/2025',
 				description:
-					'Developing the user interface (UI) for the HR & POS system. Implements responsive and intuitive designs to enhance user experience.',
-			},
-		],
-	},
-	{
-		company: 'ShiftSwap',
-		companyUrl: 'https://shiftswap.com/',
-		location: 'Egypt, Cairo',
-		roles: [
-			{
-				role: 'Software Engineer',
-				type: 'Part-Time',
-				from: '10/2024',
-				to: 'Present',
-				description:
-					'Upgraded packages to reduce vulnerabilities, added PWA push notifications, and fixed GraphQL duplication issues. Delivered new features and enhancements under Agile sprints.',
+					'Built the user interfaces of the HR and POS systems, with responsive layouts and simple, clear flows.',
 			},
 		],
 	},
@@ -59,7 +88,7 @@ const EXPERIENCE: ExperienceItem[] = [
 				from: '02/2024',
 				to: '09/2024',
 				description:
-					'Built and maintained a shipping system and mobile app for shippers using React Native. Delivered dashboard improvements and automated email templates.',
+					'Built and maintained the shipping system and its React Native app for shippers. Also improved the dashboard and automated the email templates.',
 			},
 		],
 	},
@@ -74,7 +103,7 @@ const EXPERIENCE: ExperienceItem[] = [
 				from: '05/2022',
 				to: '10/2023',
 				description:
-					'Developed and maintained client websites and dashboards. Built and handled client-side validation.',
+					'Developed and maintained client websites and dashboards. Built forms with client-side validation.',
 			},
 			{
 				role: 'Frontend Developer',
@@ -82,7 +111,7 @@ const EXPERIENCE: ExperienceItem[] = [
 				from: '11/2021',
 				to: '03/2022',
 				description:
-					'Designed and maintained websites with React and Vanilla JS.',
+					'Designed and maintained websites with React and vanilla JavaScript.',
 			},
 		],
 	},
@@ -90,12 +119,114 @@ const EXPERIENCE: ExperienceItem[] = [
 
 const QUALIFICATION_PROJECTS: FreelanceItem[] = [
 	{
+		project: 'Shaghafna - شغفنا',
+		url: 'https://shaghafna.com/',
+		client: 'Shaghafna',
+		tags: ['nodejs', 'express', 'typescript', 'postgresql', 'prisma', 'redis', 'next', 'react-query', 'tailwindcss'],
+		date: '10/2026 – Present',
+		description:
+			'Platform that connects project owners and job seekers with investors and companies. Built the accounts, projects, job offers, payments and admin permissions.',
+	},
+	{
+		project: 'ShiftSwap',
+		url: 'https://shift-swap.com/',
+		client: 'Cairo Tech',
+		tags: ['next', 'typescript', 'graphql', 'ant.design', 'sass', 'firebase'],
+		date: '12/2024 – 01/2027',
+		description:
+			'Shift scheduling for employers and workers. Added pooled-overtime shifts, activity logs, a notification center and PWA push notifications.',
+	},
+	{
+		project: 'HapiGig',
+		client: 'Cairo Tech',
+		tags: ['next', 'typescript', 'graphql', 'ant.design', 'sass'],
+		date: '10/2026 – 01/2027',
+		description:
+			'Staffing platform that matches workers with employers. Upgraded the client to Next.js 16, React 18 and Apollo Client 3.',
+	},
+	{
+		project: 'Agentic Law',
+		client: 'Cairo Tech',
+		tags: ['next', 'typescript', 'graphql', 'ant.design', 'tailwindcss'],
+		date: '06/2026 – 01/2027',
+		description:
+			'AI case summaries for law firms. Built the portal: OneDrive case picker, live agent activity and approval of agent actions.',
+	},
+	{
+		project: 'SMS Reviews',
+		client: 'Cairo Tech',
+		tags: ['next', 'typescript', 'graphql', 'ant.design', 'tailwindcss'],
+		date: '03/2026 – 01/2027',
+		description:
+			'Multi-tenant SMS campaigns and customer feedback. Built the client portal: dashboard, contacts import, scheduling and feedback conversations.',
+	},
+	{
+		project: 'Nova ERP',
+		url: 'https://erpdynamic.com/',
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'ant.design', 'tailwindcss'],
+		date: '04/2025 – 07/2026',
+		description:
+			'Modular ERP covering sales, purchase, warehouse, accounts, HR and attendance. Each customer gets only the modules they need, with role-based permissions, real-time notifications and Arabic/English layouts.',
+	},
+	{
+		project: 'Nova HR',
+		url: 'https://novahrs.com/',
+		client: 'Dynamic',
+		tags: ['react', 'redux', 'materialui', 'sass'],
+		date: '10/2023 – 07/2026',
+		description:
+			'HR and payroll suite. Built the organization chart, training and assessment modules, attendance reports with PDF and Excel export, and real-time notifications.',
+	},
+	{
+		project: 'Trust Delivery',
+		url: 'https://trust4delivery.com/',
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'ant.design', 'tailwindcss', 'sass'],
+		date: '10/2024 – 07/2026',
+		description:
+			'Delivery management for stores and riders. Built order dispatching, trips, batch order creation, store analytics and Excel reports.',
+	},
+	{
+		project: 'Dynamic SaaS',
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'ant.design', 'tailwindcss'],
+		date: '02/2026 – 03/2026',
+		description:
+			'Multi-tenant SaaS front end with public product pages, onboarding, a module marketplace, customer workspaces and an admin area.',
+	},
+	{
+		project: 'QP Express',
+		client: 'Dynamic',
+		tags: ['react', 'redux', 'materialui', 'bootstrap', 'socketio', 'firebase'],
+		date: '11/2024 – 10/2025',
+		description:
+			'Shipping operations dashboard. Added WhatsApp shipper groups, faster order and customer lists, collect requests and revenue reports.',
+	},
+	{
+		project: 'Insta Express & RTX',
+		client: 'Dynamic',
+		tags: ['react', 'redux', 'materialui', 'bootstrap', 'socketio', 'firebase'],
+		date: '03/2025 – 07/2025',
+		description:
+			'Courier admin and customer portals. Added collection reports, treasury transfers, courier assignment, hub management and Excel export.',
+	},
+	{
+		project: 'Ben Salman',
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'redux', 'ant.design', 'tailwindcss', 'sass'],
+		date: '11/2023 – 05/2024',
+		description:
+			'Ordering app with a product menu, cart, checkout and live order status.',
+	},
+	{
 		project: 'Ramy Ashour Academy',
-		client: 'Logic-Design',
+		url: 'https://www.ramyashouracademy.com/',
+		client: 'Logic Designs',
 		tags: ['react', 'typescript', 'ant.design', 'tailwindcss', 'sass'],
 		date: '10/2024 – 11/2024',
 		description:
-			'Designed and developed a web portal for squash training programs. Created a marketing landing page, course management dashboard, and student progress tracking system.',
+			'Web portal for squash training. Built the landing page, the course dashboard and the student progress pages.',
 	},
 	{
 		project: 'PTSWare',
@@ -103,15 +234,15 @@ const QUALIFICATION_PROJECTS: FreelanceItem[] = [
 		tags: ['react', 'redux', 'materialui'],
 		date: '08/2023 – 12/2023',
 		description:
-			'Developed a POS solution to manage real-time appointments, product catalog, and invoicing. Added time tracking per active order and performance-optimized the data grid.',
+			'Point-of-sale app with live appointments, a product catalog and invoices. Added a timer for each active order and made the data grid faster.',
 	},
 	{
 		project: 'NasNav',
 		client: 'NasNav',
-		tags: ['react', 'bootstrap', 'ant.design'],
+		tags: ['react', 'bootstrap', 'ant.design', 'sass'],
 		date: '09/2022 – 10/2022',
 		description:
-			'Large-scale React e-commerce marketplace with Google Maps integration, carousel galleries, video chat, and sophisticated filtering.',
+			'Large e-commerce marketplace in React, with Google Maps, image carousels, video chat and detailed filters.',
 	},
 	{
 		project: 'Admin Coffee',
@@ -119,7 +250,7 @@ const QUALIFICATION_PROJECTS: FreelanceItem[] = [
 		tags: ['react', 'typescript', 'tailwindcss', 'ant.design'],
 		date: '06/2023 – 09/2023',
 		description:
-			'Comprehensive admin dashboard with Azure authentication, data visualization, drag-and-drop, multi-language support, and testing.',
+			'Admin dashboard with Azure sign-in, charts, drag and drop, several languages and tests.',
 	},
 	{
 		project: 'Rosine',
@@ -127,15 +258,16 @@ const QUALIFICATION_PROJECTS: FreelanceItem[] = [
 		tags: ['react', 'nodejs', 'mongodb', 'express', 'bootstrap', 'redux'],
 		date: '03/2022 – 05/2022',
 		description:
-			'Full-featured MERN stack eCommerce platform with shopping cart, product reviews, PayPal payment integration, and admin dashboard.',
+			'Online store on the MERN stack, with a cart, product reviews, PayPal payments and an admin dashboard.',
 	},
 	{
 		project: 'Jeel - جيل',
+		url: 'https://www.jeel.net/en',
 		client: 'Freelance',
 		tags: ['react', 'typescript', 'materialui', 'sass'],
 		date: '09/2023 – 11/2023',
 		description:
-			'Saudi-based project focused on refining UI, fixing responsive issues, and updating the interface based on Figma prototypes.',
+			'Dashboard for a Saudi company. Refined the UI, fixed responsive issues, and updated the interface from Figma prototypes.',
 	},
 	{
 		project: 'Takenshot',
@@ -143,31 +275,32 @@ const QUALIFICATION_PROJECTS: FreelanceItem[] = [
 		tags: ['bootstrap'],
 		date: '2021',
 		description:
-			'Takenshot — Feel The Reality. A photography portfolio website built with Bootstrap.',
+			'Photography portfolio website built with Bootstrap.',
 	},
 	{
 		project: 'Mokambo POS',
-		client: 'Dynamic Business Solution',
-		tags: ['react', 'typescript', 'ant.design', 'tailwindcss', 'docker'],
-		date: '07/2024 – 10/2024',
+		url: 'https://www.mokamboegypt.com/',
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'ant.design', 'tailwindcss', 'sass', 'docker'],
+		date: '07/2024 – 02/2025',
 		description:
-			'Café and restaurant POS with real-time checkout, draft invoices, branch theming, and Dockerized deployment. Built session persistence and role-based access control.',
+			'POS for a café and restaurant, with live checkout, draft invoices and a theme for each branch, deployed with Docker. Built the saved sessions and the user roles.',
 	},
 	{
 		project: "What's Ad",
-		client: 'Dynamic Business Solution',
-		tags: ['react', 'typescript', 'ant.design', 'tailwindcss'],
+		client: 'Dynamic',
+		tags: ['react', 'typescript', 'ant.design', 'tailwindcss', 'sass'],
 		date: '03/2025 – 03/2025',
 		description:
-			'WhatsApp marketing app for sending bulk advertisements. Features account management, process tracking, and Excel import support.',
+			'App for sending WhatsApp ads in bulk, with account management, progress tracking and Excel import.',
 	},
 	{
 		project: 'Jolie Stores',
-		client: 'Dynamic Business Solution',
+		client: 'Dynamic',
 		tags: ['next', 'typescript', 'materialui', 'tailwindcss', 'sass'],
 		date: '05/2024 – 05/2025',
 		description:
-			'Minimal and fast e-commerce platform optimized for guest checkout and same-day order processing. Browse categories, view product variants and stock levels.',
+			'Small, fast online store made for guest checkout and same-day orders. Shoppers can browse categories and see each product\'s variants and stock.',
 	},
 ];
 
@@ -224,7 +357,8 @@ const CERTIFICATES: CertificateItem[] = [
 		issuer: 'Udacity',
 		issued: 'Apr 2020',
 		credentialId: 'FXRDNVJM',
-		credentialUrl: 'https://graduation.udacity.com/confirm/FXRDNVJM',
+		credentialUrl:
+			'https://s3-us-west-2.amazonaws.com/udacity-printer/production/certificates/53dc33b2-8c00-4961-a61c-cfa770c4f9da.pdf',
 	},
 	{
 		title: 'Introduction to HTML5',

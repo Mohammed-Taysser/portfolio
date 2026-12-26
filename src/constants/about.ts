@@ -1,36 +1,9 @@
-const FEATURES = [
-	{
-		title: 'Creative',
-		subtitle: 'Websites Design',
-	},
-	{
-		title: 'Proficient',
-		subtitle: 'in Frontend Development',
-	},
-	{
-		title: 'Software',
-		subtitle: 'Development Fundamentals',
-	},
-	{
-		title: 'SEO',
-		subtitle: 'Optimization Knowledge',
-	},
-	{
-		title: 'Responsive',
-		subtitle: 'and mobile-ready',
-	},
-	{
-		title: 'Full-stack',
-		subtitle: 'web apps',
-	},
-	{
-		title: 'Authentication',
-		subtitle: 'and API Integration',
-	},
-	{
-		title: 'W3C',
-		subtitle: 'validated coding',
-	},
+const SKILL_GROUPS = [
+	{ title: 'Backend', skills: 'Node.js, NestJS, Express, GraphQL, Kafka' },
+	{ title: 'Frontend', skills: 'React, Next.js, TypeScript, Tailwind CSS' },
+	{ title: 'Databases', skills: 'PostgreSQL, MongoDB, Redis, Prisma' },
+	{ title: 'Mobile and desktop', skills: 'React Native, Electron' },
+	{ title: 'Tools', skills: 'Docker, Git, Nx, Swagger, Firebase' },
 ];
 
-export { FEATURES };
+export { SKILL_GROUPS };

@@ -1,4 +1,16 @@
+@use '../helpers/variables' as *;
+
 .qualifications {
+	.client-filters {
+		gap: 8px 22px;
+		margin-bottom: 2rem;
+
+		.bg-underline:focus-visible {
+			outline: 2px solid $aurora-strong;
+			outline-offset: 3px;
+		}
+	}
+
 	.timeline {
 		position: relative;
 		max-width: 700px;
@@ -98,6 +110,26 @@
 		}
 	}
 
+	.current-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 3px 11px;
+		border-radius: 50rem;
+		background-color: rgba($aurora-color, 0.14);
+		color: $aurora-deep;
+		font-size: 0.76rem;
+		font-weight: 700;
+	}
+
+	.current-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background-color: $aurora-color;
+		animation: current-pulse 2s ease-out infinite;
+	}
+
 	.timeline-skill-icon {
 		display: inline-flex;
 		cursor: default;
@@ -113,4 +145,19 @@
 		transform: rotate(-15deg);
 		pointer-events: none;
 	}
+}
+
+@keyframes current-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba($aurora-color, 0.55);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 7px rgba($aurora-color, 0);
+	}
+}
+
+body.dark .current-badge {
+	background-color: rgba($aurora-color, 0.2);
+	color: $aurora-light;
 }

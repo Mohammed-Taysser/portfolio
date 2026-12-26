@@ -1,3 +1,5 @@
+@use '../helpers/variables' as *;
+
 .geometric-shape {
 	width: 280px;
 	height: 280px;
@@ -10,11 +12,6 @@
 	@media (min-width: 576px) {
 		width: 340px;
 		height: 340px;
-	}
-
-	@media (min-width: 768px) {
-		width: 400px;
-		height: 400px;
 	}
 
 	@media (min-width: 992px) {
@@ -36,11 +33,6 @@
 		height: 320px;
 	}
 
-	@media (min-width: 768px) {
-		width: 370px;
-		height: 370px;
-	}
-
 	@media (min-width: 992px) {
 		width: 430px;
 		height: 430px;
@@ -48,8 +40,8 @@
 }
 
 .geo-morph {
-	width: 180px;
-	height: 180px;
+	width: 215px;
+	height: 215px;
 	position: relative;
 	background: linear-gradient(135deg, rgba($aurora-color, 0.12), rgba($aurora-color, 0.03));
 	border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
@@ -60,43 +52,36 @@
 	border: 2px solid rgba($aurora-color, 0.2);
 
 	@media (min-width: 576px) {
-		width: 220px;
-		height: 220px;
-	}
-
-	@media (min-width: 768px) {
-		width: 260px;
-		height: 260px;
+		width: 255px;
+		height: 255px;
 	}
 
 	@media (min-width: 992px) {
-		width: 300px;
-		height: 300px;
+		width: 350px;
+		height: 350px;
 	}
 }
 
 .geo-center {
-	width: 120px;
-	height: 120px;
+	width: 165px;
+	height: 165px;
 	border-radius: 50%;
 	border: 3px solid $aurora-color;
 	box-shadow: 0 0 30px rgba($aurora-color, 0.25), 0 0 60px rgba($aurora-color, 0.1);
 	overflow: hidden;
 
 	@media (min-width: 576px) {
-		width: 150px;
-		height: 150px;
+		width: 200px;
+		height: 200px;
 	}
 
 	@media (min-width: 768px) {
-		width: 180px;
-		height: 180px;
 		border-width: 4px;
 	}
 
 	@media (min-width: 992px) {
-		width: 210px;
-		height: 210px;
+		width: 280px;
+		height: 280px;
 		border-width: 4px;
 	}
 }

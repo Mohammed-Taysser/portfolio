@@ -13,8 +13,8 @@ function GeometricShape() {
 						className='geo-avatar'
 						src={avatar}
 						alt='Mohammed Taysser'
-						width={80}
-						height={80}
+						width={280}
+						height={280}
 					/>
 				</div>
 			</div>

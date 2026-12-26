@@ -10,13 +10,16 @@ import {
 } from 'react-icons/fa';
 import {
 	SiAntdesign,
+	SiApachekafka,
 	SiBulma,
 	SiChakraui,
 	SiCss3,
 	SiDocker,
+	SiElectron,
 	SiEslint,
 	SiExpress,
 	SiFigma,
+	SiFirebase,
 	SiGit,
 	SiGithub,
 	SiGitlab,
@@ -29,13 +32,17 @@ import {
 	SiMarkdown,
 	SiMongodb,
 	SiMui,
+	SiNestjs,
 	SiNextdotjs,
 	SiNginx,
+	SiNx,
 	SiPostcss,
 	SiPrisma,
 	SiPug,
+	SiReactquery,
 	SiRedux,
 	SiSocketdotio,
+	SiSwagger,
 	SiTailwindcss,
 	SiTypescript,
 	SiRedis,
@@ -69,7 +76,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'css',
 	},
 	{
-		title: 'Javascript',
+		title: 'JavaScript',
 		icon: {
 			name: SiJavascript,
 			props: {
@@ -81,7 +88,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'javascript',
 	},
 	{
-		title: 'Jquery',
+		title: 'jQuery',
 		icon: {
 			name: SiJquery,
 			props: {
@@ -105,7 +112,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'jest',
 	},
 	{
-		title: 'React.Js',
+		title: 'React',
 		icon: {
 			name: FaReact,
 			props: {
@@ -117,7 +124,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'react',
 	},
 	{
-		title: 'Postcss',
+		title: 'PostCSS',
 		icon: {
 			name: SiPostcss,
 			props: {
@@ -129,7 +136,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'postcss',
 	},
 	{
-		title: 'Typescript',
+		title: 'TypeScript',
 		icon: {
 			name: SiTypescript,
 			props: {
@@ -165,7 +172,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'chakra.ui',
 	},
 	{
-		title: 'Gulp.Js',
+		title: 'Gulp',
 		icon: {
 			name: FaGulp,
 			props: {
@@ -225,11 +232,11 @@ const LANGUAGES: Skill[] = [
 		slug: 'tailwindcss',
 	},
 	{
-		title: 'Pug.Js',
+		title: 'Pug',
 		icon: {
 			name: SiPug,
 			props: {
-				fill: '#56332b',
+				fill: '#a86454',
 				size: '1.5rem',
 			},
 		},
@@ -284,7 +291,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'next',
 	},
 	{
-		title: 'Node.Js',
+		title: 'Node.js',
 		icon: {
 			name: FaNodeJs,
 			props: {
@@ -342,11 +349,10 @@ const LANGUAGES: Skill[] = [
 		slug: 'prisma',
 	},
 	{
-		title: 'Express.Js',
+		title: 'Express.js',
 		icon: {
 			name: SiExpress,
 			props: {
-				fill: '#404040',
 				size: '1.5rem',
 			},
 		},
@@ -354,7 +360,54 @@ const LANGUAGES: Skill[] = [
 		slug: 'express',
 	},
 	{
-		title: 'Json web tokens',
+		title: 'NestJS',
+		icon: {
+			name: SiNestjs,
+			props: {
+				fill: '#e0234e',
+				size: '1.5rem',
+			},
+		},
+		variant: 'backend',
+		slug: 'nestjs',
+	},
+	{
+		title: 'Apache Kafka',
+		icon: {
+			name: SiApachekafka,
+			props: {
+				size: '1.5rem',
+			},
+		},
+		variant: 'backend',
+		slug: 'kafka',
+	},
+	{
+		title: 'Swagger',
+		icon: {
+			name: SiSwagger,
+			props: {
+				fill: '#49a32b',
+				size: '1.5rem',
+			},
+		},
+		variant: 'backend',
+		slug: 'swagger',
+	},
+	{
+		title: 'Firebase',
+		icon: {
+			name: SiFirebase,
+			props: {
+				fill: '#f5820d',
+				size: '1.5rem',
+			},
+		},
+		variant: 'backend',
+		slug: 'firebase',
+	},
+	{
+		title: 'JSON Web Tokens',
 		icon: {
 			name: SiJsonwebtokens,
 			props: {
@@ -365,7 +418,30 @@ const LANGUAGES: Skill[] = [
 		slug: 'jwt',
 	},
 	{
-		title: 'React native',
+		title: 'React Query',
+		icon: {
+			name: SiReactquery,
+			props: {
+				fill: '#ff4154',
+				size: '1.5rem',
+			},
+		},
+		variant: 'frontend',
+		slug: 'react-query',
+	},
+	{
+		title: 'Nx',
+		icon: {
+			name: SiNx,
+			props: {
+				size: '1.5rem',
+			},
+		},
+		variant: 'tool',
+		slug: 'nx',
+	},
+	{
+		title: 'React Native',
 		icon: {
 			name: FaReact,
 			props: {
@@ -377,7 +453,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'react-native',
 	},
 	{
-		title: 'Postgresql',
+		title: 'PostgreSQL',
 		icon: {
 			name: BiLogoPostgresql,
 			props: {
@@ -399,6 +475,18 @@ const LANGUAGES: Skill[] = [
 		},
 		variant: 'backend',
 		slug: 'redis',
+	},
+	{
+		title: 'Electron',
+		icon: {
+			name: SiElectron,
+			props: {
+				fill: '#47848f',
+				size: '1.5rem',
+			},
+		},
+		variant: 'tool',
+		slug: 'electron',
 	},
 	{
 		title: 'Docker',
@@ -425,7 +513,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'nginx',
 	},
 	{
-		title: 'Npm',
+		title: 'npm',
 		icon: {
 			name: FaNpm,
 			props: {
@@ -460,7 +548,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'git',
 	},
 	{
-		title: 'Gitlab',
+		title: 'GitLab',
 		icon: {
 			name: SiGitlab,
 			props: {
@@ -472,7 +560,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'gitlab',
 	},
 	{
-		title: 'Github',
+		title: 'GitHub',
 		icon: {
 			name: SiGithub,
 			props: {
@@ -495,7 +583,7 @@ const LANGUAGES: Skill[] = [
 		slug: 'ubuntu',
 	},
 	{
-		title: 'Eslint',
+		title: 'ESLint',
 		icon: {
 			name: SiEslint,
 			props: {

@@ -1,13 +1,13 @@
 import { BsCheck2All } from 'react-icons/bs';
 import aboutShape from '../assets/images/icons/about-shape.svg';
-import { FEATURES } from '../constants/about';
+import { SKILL_GROUPS } from '../constants/about';
 import SectionTitle from './SectionTitle';
 import SkillsOrbit from './SkillsOrbit';
 import CONFIG from '../constants/config';
 
 function AboutMe() {
 	return (
-		<section className='my-5 py-5 about-me-section' id='about'>
+		<section className='py-5 about-me-section' id='about'>
 			<div className='shapes'>
 				<img
 					loading='lazy'
@@ -26,42 +26,49 @@ function AboutMe() {
 							<SectionTitle subtitle='Knowledge' title='About me' />
 
 							<p className='text-muted mt-5 lead'>
-								I&apos;am mohamed taysser, frontend web developer. well-versed
-								in great number of languages and tools including HTML5, CSS3,
-								Javascript, Typescript and more. very good background in web
-								layout and principles. interesting on writing secure and clean
-								code. seek to learn more and more about today technology.
+								I&apos;m a full-stack developer from Egypt. For 5+ years
+								I&apos;ve built web platforms for fintech, ERP, HR, logistics
+								and e-commerce. I write the APIs in Node.js and NestJS, and the
+								React and Next.js screens that use them. I&apos;ve also worked
+								on a React Native app for shippers, and I&apos;m building Daftr,
+								a desktop app for bookshops. I like code that the next person
+								can open and understand.
 							</p>
 							<ul className='list-unstyled tech-feature-list mt-4'>
-								{FEATURES.map((feature, index) => (
+								{SKILL_GROUPS.map((group, index) => (
 									<li
 										className='py-1'
 										data-aos='fade-up'
-										data-aos-delay={(index + 1) * 300}
-										key={feature.title}
+										// AOS only knows delays in steps of 50.
+										data-aos-delay={index * 150}
+										key={group.title}
 									>
 										<span className='icon icon-xs me-2 text-aurora'>
 											<BsCheck2All className='fs-5' />
 										</span>
-										<strong>{feature.title}</strong> {feature.subtitle}
+										<span>
+											<strong>{group.title}:</strong> {group.skills}
+										</span>
 									</li>
 								))}
 							</ul>
 							<div className='mt-4 d-md-flex align-items-center'>
-								<a className='runner-btn' href={CONFIG.urls.github}>
+								<a
+									className='runner-btn'
+									href={CONFIG.urls.github}
+									target='_blank'
+									rel='noopener noreferrer'
+								>
 									<span></span>
 									<span></span>
 									<span></span>
 									<span></span>
-									Continue Reading
+									View GitHub
 								</a>
 								<span className='d-block d-md-none'></span>
 								<a
-									className='bubbly-btn mx-md-4 mx-0 mt-3 mt-md-0'
+									className='bubbly-btn is-live mx-md-4 mx-0 mt-3 mt-md-0'
 									href={CONFIG.urls.cv}
-									target='_blank'
-									rel='noopener noreferrer'
-									download=''
 								>
 									Download CV
 								</a>

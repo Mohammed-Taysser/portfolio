@@ -36,6 +36,13 @@ type ProjectTags =
 	| 'socketio'
 	| 'prisma'
 	| 'express'
+	| 'nestjs'
+	| 'kafka'
+	| 'electron'
+	| 'swagger'
+	| 'firebase'
+	| 'react-query'
+	| 'nx'
 	| 'jwt'
 	| 'react-native'
 	| 'postgresql'
@@ -53,23 +60,28 @@ type ProjectTags =
 	| 'yarn';
 
 type MixItUpProjectFilter =
-	| 'react-project'
-	| 'nodejs-project'
-	| 'bootstrap-project'
-	| 'next-project'
-	| 'freelance-project'
-	| 'work-project';
+	| 'business-project'
+	| 'app-project'
+	| 'website-project'
+	| 'package-project';
+
+interface GalleryImage {
+	src: string;
+	caption: string;
+}
 
 interface SingleProject {
 	title: string;
 	info: string;
 	img: string;
-	filter: MixItUpProjectFilter[];
+	filter: MixItUpProjectFilter;
 	urls: {
 		github?: string;
 		demo?: string;
 	};
+	demoLabel?: string;
 	tags: ProjectTags[];
+	gallery?: GalleryImage[];
 }
 
 interface SectionTitleProps {
@@ -79,11 +91,9 @@ interface SectionTitleProps {
 	center?: boolean;
 }
 
-interface FilterConstant {
-	[index: string]: {
-		filter: MixItUpProjectFilter;
-		label: string;
-	};
+interface ProjectFilterTab {
+	filter: MixItUpProjectFilter;
+	label: string;
 }
 
 interface SingleFeed {
@@ -99,7 +109,7 @@ interface Skill {
 	title: string;
 	slug: string;
 	icon: {
-		name: IconType;
+		name: import('react-icons').IconType;
 		props: Record<string, unknown>;
 	};
 	variant: 'frontend' | 'backend' | 'tool';
@@ -124,6 +134,7 @@ interface EducationItem {
 
 interface FreelanceItem {
 	project: string;
+	url?: string;
 	client: string;
 	tags: ProjectTags[];
 	date: string;
@@ -140,7 +151,7 @@ interface ExperienceRole {
 
 interface ExperienceItem {
 	company: string;
-	companyUrl: string;
+	companyUrl?: string;
 	location: string;
 	roles: ExperienceRole[];
 }
