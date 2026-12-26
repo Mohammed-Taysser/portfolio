@@ -1,37 +1,40 @@
 {
-	"short_name": "portfolio",
-	"name": "My Portfolio",
-	"dir": "ltl",
+	"short_name": "Taysser",
+	"name": "Mohammed Taysser | Portfolio",
+	"dir": "ltr",
 	"lang": "en",
-	"scope": "/",
-	"description": "Welcome to my portfolio! I am Mohammed taysser and work a frontend developer with more than 2 years of experience building responsive and user-friendly websites and web applications. My expertise includes HTML, CSS, JavaScript, and other front-end technologies. Throughout my portfolio, you will see a variety of projects that demonstrate my ability to collaborate with designers and other developers to bring designs to life.",
+	"scope": "/portfolio/",
+	"description": "Portfolio of Mohammed Taysser, a full-stack developer with 5+ years of experience building web platforms with React, Next.js, Node.js, NestJS and TypeScript.",
 	"icons": [
 		{
-			"src": "./favicon.png",
-			"sizes": "64x64 32x32 24x24 16x16",
-			"type": "image/png"
-		},
-		{
-			"src": "./favicon.png",
+			"src": "./icon-192.png",
 			"type": "image/png",
 			"sizes": "192x192"
 		},
 		{
-			"src": "./favicon.png",
+			"src": "./icon-512.png",
 			"type": "image/png",
 			"sizes": "512x512"
 		},
 		{
-			"src": "./favicon.png",
-			"sizes": "192x192",
+			"src": "./icon-maskable-512.png",
 			"type": "image/png",
+			"sizes": "512x512",
 			"purpose": "maskable"
 		}
 	],
-	"start_url": ".",
+	"start_url": "/portfolio/",
 	"display": "standalone",
 	"theme_color": "#12b886",
 	"background_color": "#ffffff",
-	"prefer_related_applications": true,
-	"categories": ["portfolio", "frontend", "Projects", "Skills", "Blogs"]
+	"prefer_related_applications": false,
+	"categories": [
+		"portfolio",
+		"full-stack",
+		"backend",
+		"frontend",
+		"projects",
+		"blog"
+	],
+	"id": "/portfolio/"
 }
