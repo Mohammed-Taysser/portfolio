@@ -2,6 +2,56 @@
 
 ## History
 
+### 26 December 2026
+
+- Add Muthmer Capital and Shaghafna to the experience timeline
+- Replace ShiftSwap with Cairo Tech in the experience timeline
+- End Dynamic Business Solution at 07/2026
+- Add ShiftSwap, HapiGig, SMS Reviews, Agentic Law, Nova ERP, Nova HR, Trust Delivery, Dynamic SaaS, QP Express, Insta Express & RTX, and Ben Salman to the qualifications projects tab
+- Mark current jobs with a "Current" badge, and count job durations with both the first and last month
+- Restyle the qualifications tabs, and group the qualifications projects by company
+- Link Nova ERP, Nova HR, Trust Delivery, Ramy Ashour Academy, Mokambo, and Jeel to their public sites
+- Filter projects by type (Business, Apps, Websites, Packages) instead of technology
+- Add coloured SVG icons to the tabs, and redesign the contact section around them
+- Keep only the core stack in the skills orbit
+- Redesign the footer with a small desk illustration and social links
+- Make the package names in the hero background easier to see
+- Replace the DIN Next Arabic font with IBM Plex Sans Arabic
+- Add the MIT LICENSE file and track yarn.lock
+- Rewrite the README with screenshots and setup steps
+- Move the project guide into AGENTS.md, and add content and style rules
+- Add ShiftSwap, Daftr, Shaghafna, masr3, and officehut projects
+- Add a screenshot gallery for projects visitors cannot try live (Daftr, Shuhna, Circle)
+- Add NestJS, Apache Kafka, Electron, Firebase, Swagger, React Query, and Nx skills
+- Present the full stack evenly: backend, frontend, mobile and desktop
+- Show the full name, a one-line summary, and clear actions in the hero
+- Use a slightly darker green for text and buttons, and work out every shade from one variable
+- Update the avatar and make it larger
+- Add a share image with project previews for social links
+- Fix the theme button tooltip staying open after a click
+- Fix the primary button proportions, hover, and focus styles
+- Add Experience link to the navbar, order the links like the page, and rewrite the About text
+- Fix the navbar and hero shape overflowing on tablets
+- Follow the system's dark mode on the first visit, with no light flash
+- Reject blank messages and catch spam bots in the contact form
+- Fix contact form staying in the loading state after a failed send
+- Drop Scandiweb, Cryptoverse, GooG, Expense Tracker, Covid-19 Tracker, Vezeeta, DJ-Music, shareme, js-pmq, and Gutenberry projects, and merge PaperCuts-server into PaperCuts
+- Load Bootstrap's prebuilt CSS and move styles to Sass modules to clear the build warnings
+- Give every project its own cover design, and document the rules in AGENTS.md
+- Show articles in an autoplay carousel, and use Embla for it and for the project gallery
+- Draw coloured icons for the hero and footer links
+- Load Bootstrap's JavaScript once (about 80 kB less), and fix fast filter clicks, blocked browser storage, and dark mode colours
+- Fix the mobile menu (closes after a tap or Escape, opens faster, includes the CV), headings hidden under the navbar, keyboard focus, and reduced motion
+- Make the phone field optional and download the CV directly
+- Load everything below the hero in its own file and analytics after the page, for a faster first screen on phones
+- Name the skills in the About section, and scroll to links such as `#contact-me` on load
+- Run lint and build on GitHub for every push
+- Update the Udacity certificate link
+- Upgrade Vite, Sass, typescript-eslint, and gh-pages, and clear all 84 audit warnings
+- Add the "PostgreSQL JSON vs JSONB" and "Encoding vs Encryption vs Hashing" articles, and fix two article dates
+- Rewrite the project, job, and About text in a plain, human tone
+- Fix lint warnings, manifest icons, categories, direction and scope, and run the type check on deploy
+
 ### 22 March 2026
 
 - Add new "Running Node.js App as a Background Service" article
