@@ -1,13 +1,12 @@
-$aurora-color: #12b886;
-$aurora-font: 'Ubuntu', 'DIN Next LT Arabic', sans-serif;
-$secondary-font: 'Lavishly Yours', cursive;
-$arabic-font: 'DIN Next LT Arabic', sans-serif;
+@use 'sass:color';
 
-@font-face {
-	font-family: 'DIN Next LT Arabic';
-	src: url('../fonts/DINNextLTArabic.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
-}
+// The only place the brand colour is set. Every shade below is worked out from it.
+$aurora-color: #12b886;
+$aurora-readable: color.mix(black, $aurora-color, 16%); // text and filled buttons
+$aurora-strong: color.mix(black, $aurora-color, 27%); // hover and focus
+$aurora-deep: color.mix(black, $aurora-color, 46%); // pressed, and text on a green tint
+$aurora-ink: color.mix(black, $aurora-color, 64%); // overlays and shadows
+$aurora-light: color.adjust($aurora-color, $lightness: 20%); // active text in dark mode
+$aurora-pale: color.mix(white, $aurora-color, 76%); // small text on a green panel
+
+$aurora-font: 'Ubuntu', 'IBM Plex Sans Arabic', sans-serif;

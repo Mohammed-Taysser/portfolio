@@ -1,21 +1,22 @@
-// Bootstrap import
-@import 'bootstrap/scss/bootstrap.scss';
-
 // helpers
-@import 'helpers/variables';
-@import 'helpers/keyframes';
-@import 'helpers/utilities';
-@import 'helpers/loading';
-@import 'helpers/base';
+@use 'helpers/variables';
+@use 'helpers/keyframes';
+@use 'helpers/utilities';
+@use 'helpers/loading';
+@use 'helpers/base';
 
 // custom layout
-@import 'layout/navbar';
-@import 'layout/header';
-@import 'layout/footer';
-@import 'layout/qualifications';
-@import 'layout/skills-orbit';
-@import 'layout/geometric-shape';
-@import 'layout/npm-packages-bg';
+@use 'layout/navbar';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'layout/tabs';
+@use 'layout/qualifications';
+@use 'layout/project-gallery';
+@use 'layout/contact';
+@use 'layout/blog-slider';
+@use 'layout/skills-orbit';
+@use 'layout/geometric-shape';
+@use 'layout/npm-packages-bg';
 
 // dark mode
-@import 'helpers/dark-mode';
+@use 'helpers/dark-mode';

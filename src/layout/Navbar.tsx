@@ -13,51 +13,49 @@ function Navbar() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [navbarScroll, setNavbarScroll] = useState(false);
 
-	useEffect(() => {
-		// Assign click handler to listen the click to close the dropdown when clicked outside
-		document.addEventListener('click', onClickOutside);
+	const setMenu = (open: boolean) => {
+		document.body.classList.toggle('mobile-menu-active', open);
+		setIsMenuOpen(open);
+	};
 
+	useEffect(() => {
+		const onClickOutside = (evt: MouseEvent) => {
+			const target = evt.target as Node;
+			if (
+				!dropdownWrapperRef.current?.contains(target) &&
+				!dropdownToggleRef.current?.contains(target)
+			) {
+				setMenu(false);
+			}
+		};
+
+		const onKeyDown = (evt: KeyboardEvent) => {
+			const isOpen = document.body.classList.contains('mobile-menu-active');
+			if (evt.key !== 'Escape' || !isOpen) return;
+			setMenu(false);
+			dropdownToggleRef.current?.focus();
+		};
+
+		const onWindowScroll = () => {
+			if (window.innerWidth > 768) {
+				setNavbarScroll(document.documentElement.scrollTop > 200);
+			}
+		};
+
+		document.addEventListener('click', onClickOutside);
+		document.addEventListener('keydown', onKeyDown);
 		window.addEventListener('scroll', onWindowScroll);
 
 		return () => {
-			// Remove the listener
 			document.removeEventListener('click', onClickOutside);
+			document.removeEventListener('keydown', onKeyDown);
+			window.removeEventListener('scroll', onWindowScroll);
 		};
 	}, []);
 
-	const onWindowScroll = () => {
-		if (window.innerWidth > 768) {
-			const isScrolled =
-				document.body.scrollTop > 200 ||
-				document.documentElement.scrollTop > 200;
-
-			if (isScrolled) {
-				setNavbarScroll(true);
-			} else {
-				setNavbarScroll(false);
-			}
-		}
-	};
-
-	const onMenuBtnClick = () => {
-		document.body.classList.toggle('mobile-menu-active');
-		setIsMenuOpen((prev) => !prev);
-	};
-
-	const onClickOutside = (evt: MouseEvent) => {
-		const isClickOutside =
-			!dropdownWrapperRef?.current?.contains(evt.target as Node) &&
-			!dropdownToggleRef?.current?.contains(evt.target as Node);
-
-		if (isClickOutside) {
-			setIsMenuOpen(false);
-			document.body.classList.remove('mobile-menu-active');
-		}
-	};
-
 	return (
 		<nav
-			className={`navbar navbar-expand-md navbar-light bg-light ${
+			className={`navbar navbar-expand-lg navbar-light bg-light ${
 				navbarScroll ? 'scrolled' : ''
 			} nice-shadow fixed-top`}
 		>
@@ -65,7 +63,7 @@ function Navbar() {
 				<a className='navbar-brand' href='#home' title='homepage'>
 					<img
 						src={theme === 'light' ? favicon : whiteFavicon}
-						alt='favicon'
+						alt='Mohammed Taysser'
 						height='70px'
 						width='124px'
 						loading='lazy'
@@ -76,7 +74,9 @@ function Navbar() {
 					className='navbar-toggler'
 					type='button'
 					aria-label='Toggle navigation'
-					onClick={onMenuBtnClick}
+					aria-expanded={isMenuOpen}
+					aria-controls='mobile-menu'
+					onClick={() => setMenu(!isMenuOpen)}
 					ref={dropdownToggleRef}
 				>
 					<Hamburger className={isMenuOpen ? 'active' : ''} />
@@ -86,7 +86,10 @@ function Navbar() {
 					<Navigation />
 				</div>
 
-				<MobileDropdown ref={dropdownWrapperRef} />
+				<MobileDropdown
+					ref={dropdownWrapperRef}
+					onNavigate={() => setMenu(false)}
+				/>
 			</div>
 		</nav>
 	);

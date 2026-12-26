@@ -10,19 +10,24 @@ const NAVIGATION = [
 		label: 'About',
 	},
 	{
+		href: 'qualifications',
+		title: 'My Experience',
+		label: 'Experience',
+	},
+	{
 		href: 'projects',
 		title: 'My Projects',
 		label: 'Projects',
 	},
 	{
-		href: 'blogs',
-		title: 'Blogs',
-		label: 'Blogs',
-	},
-	{
 		href: 'contact-me',
 		title: 'Contact Me',
 		label: 'Contact Me',
+	},
+	{
+		href: 'blogs',
+		title: 'Blogs',
+		label: 'Blogs',
 	},
 ];
 

@@ -1,3 +1,5 @@
+@use '../helpers/variables' as *;
+
 header.hero-header {
 	position: relative;
 	margin-top: 98px;
@@ -8,8 +10,46 @@ header.hero-header {
 		z-index: 1;
 	}
 
+	.hero-link {
+		display: inline-flex;
+		padding: 5px;
+		margin-left: -5px;
+		margin-right: 5px;
+		transition: transform 0.2s;
+		border-radius: 10px;
+
+		&:hover {
+			transform: translateY(-3px);
+		}
+
+		&:focus-visible {
+			outline: 2px solid $aurora-strong;
+		}
+	}
+
+	.hero-tag {
+		color: $aurora-color;
+		font-weight: 500;
+	}
+
 	.main-heading {
 		color: #1a1a2e;
+		font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.4rem);
+	}
+
+	.hero-role {
+		// Reserves the line, so nothing jumps while the text is typed.
+		min-height: 1.5em;
+		margin-bottom: 0.75rem;
+		color: #3d4753;
+		font-size: clamp(1.25rem, 0.95rem + 1.2vw, 1.9rem);
+	}
+
+	.hero-intro {
+		max-width: 46ch;
+		margin-bottom: 0;
+		color: #5b6673;
+		font-size: 1.1rem;
 	}
 
 	& > .container > .row {

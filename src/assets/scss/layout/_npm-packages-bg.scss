@@ -1,3 +1,5 @@
+@use '../helpers/variables' as *;
+
 .npm-packages-bg {
 	position: absolute;
 	top: 0;
@@ -7,20 +9,39 @@
 	overflow: hidden;
 	pointer-events: none;
 	z-index: 0;
+
+	// Fades the packages out behind the heading and the avatar.
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(ellipse 38% 42% at 22% 50%, #fafbfc 35%, transparent),
+			radial-gradient(ellipse 22% 38% at 74% 50%, #fafbfc 30%, transparent);
+
+		@media (max-width: 767px) {
+			background: radial-gradient(ellipse 95% 36% at 45% 30%, #fafbfc 45%, transparent);
+		}
+	}
 }
 
 .npm-package-item {
 	position: absolute;
 	padding: 5px 12px;
 	border-radius: 6px;
-	border: 1px solid rgba($aurora-color, 0.08);
+	border: 1px solid rgba($aurora-color, 0.16);
 	background: rgba($aurora-color, 0.03);
 	font-family: monospace;
-	font-size: 11px;
+	font-size: 12px;
 	white-space: nowrap;
 	opacity: 0.3;
 	animation: npmFloat ease-in-out infinite alternate;
 	animation-fill-mode: both;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+		opacity: 0.45;
+	}
 
 	@media (max-width: 767px) {
 		font-size: 9px;
@@ -42,11 +63,11 @@
 
 @keyframes npmFloat {
 	0% {
-		transform: translateY(0) rotate(var(--r, 0deg));
-		opacity: 0.25;
+		transform: translateY(0);
+		opacity: 0.4;
 	}
 	100% {
-		transform: translateY(-10px) rotate(var(--r, 0deg));
-		opacity: 0.45;
+		transform: translateY(-10px);
+		opacity: 0.65;
 	}
 }

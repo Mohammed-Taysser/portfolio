@@ -1,0 +1,143 @@
+@use '../helpers/variables' as *;
+
+.tab-panel {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	max-width: 700px;
+	margin: 0 auto 2.25rem;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #eef0f3;
+	border-radius: 14px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+	&.tab-panel-wide {
+		max-width: 780px;
+	}
+}
+
+.tab-segment {
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-width: 0;
+	padding: 12px 10px 14px;
+	color: #5b6673;
+	background-color: transparent;
+	border: 0;
+	border-radius: 10px;
+	transition: background-color 0.2s, color 0.2s;
+
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		width: 32px;
+		height: 3px;
+		background-color: $aurora-color;
+		border-radius: 3px 3px 0 0;
+		transform: translateX(-50%) scaleX(0);
+		transition: transform 0.2s;
+	}
+
+	svg {
+		transition: transform 0.2s;
+	}
+
+	&:hover {
+		color: $aurora-deep;
+		background-color: rgba($aurora-color, 0.06);
+
+		svg {
+			transform: translateY(-2px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid $aurora-strong;
+		outline-offset: -2px;
+	}
+
+	&[aria-pressed='true'] {
+		color: $aurora-deep;
+		background-color: rgba($aurora-color, 0.13);
+
+		&::after {
+			transform: translateX(-50%);
+		}
+
+		.tab-count {
+			color: inherit;
+		}
+	}
+
+	@media (max-width: 575.98px) {
+		flex-basis: calc(50% - 4px);
+
+		.tab-panel-wide & {
+			flex-basis: 0;
+			padding-inline: 2px;
+		}
+	}
+}
+
+.tab-label {
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.25;
+
+	@media (max-width: 575.98px) {
+		.tab-panel-wide & {
+			font-size: min(0.76rem, 3.2vw);
+		}
+	}
+}
+
+.tab-count {
+	font-size: 0.76rem;
+	line-height: 1.25;
+	color: #6a7480;
+
+	@media (max-width: 575.98px) {
+		font-size: min(0.68rem, 2.8vw);
+	}
+}
+
+body.dark {
+	.tab-panel {
+		background-color: #161b22;
+		border-color: #30363d;
+		box-shadow: none;
+	}
+
+	.tab-segment {
+		color: #b4bec9;
+
+		&:hover {
+			color: #fff;
+		}
+
+		&:focus-visible {
+			outline-color: $aurora-color;
+		}
+
+		&[aria-pressed='true'] {
+			color: $aurora-light;
+			background-color: rgba($aurora-color, 0.2);
+
+			.tab-count {
+				color: inherit;
+			}
+		}
+	}
+
+	.tab-count {
+		color: #8b949e;
+	}
+}

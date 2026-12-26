@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .loading-overlay {
 	position: fixed;
 	background: linear-gradient(90deg, #f4f5ff 10%, #ebf8ff);
@@ -63,4 +65,8 @@ body {
 			z-index: 0;
 		}
 	}
+}
+
+body.dark .loading-overlay {
+	background: #0d1117;
 }

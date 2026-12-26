@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 body.dark {
 	--text-color: #c9d1d9;
 	--bg-color: #0d1117;
@@ -22,13 +24,18 @@ body.dark {
 		.nav-content .nav-list .nav-list-item {
 			a {
 				color: #fff;
+
+				&:hover,
+				&.active {
+					color: $aurora-light;
+				}
 			}
 		}
 	}
 
 	nav.navbar {
 		background-color: #161b22 !important;
-		border-bottom: 1px solid #21262d;
+		border-bottom: 1px solid #30363d;
 
 		.hamburger-svg .line {
 			stroke: var(--text-color);
@@ -37,29 +44,44 @@ body.dark {
 		.nav-item {
 			.nav-link {
 				color: #fff;
+
+				&:hover,
+				&.active {
+					color: $aurora-light;
+				}
 			}
 		}
-	}
-
-	footer {
-		background-color: #161b22 !important;
-		border-top: 1px solid #21262d;
 	}
 
 	header.hero-header {
 		background-color: #0d1117;
 
-		.main-heading {
+		.main-heading,
+		.hero-role {
 			color: var(--text-color);
 		}
 
+		.hero-intro {
+			color: #b4bec9;
+		}
+
+		.npm-packages-bg::after {
+			background:
+				radial-gradient(ellipse 38% 42% at 22% 50%, #0d1117 35%, transparent),
+				radial-gradient(ellipse 22% 38% at 74% 50%, #0d1117 30%, transparent);
+
+			@media (max-width: 767px) {
+				background: radial-gradient(ellipse 95% 36% at 45% 30%, #0d1117 45%, transparent);
+			}
+		}
+
 		.npm-package-item {
-			border-color: rgba($aurora-color, 0.12);
-			background: rgba($aurora-color, 0.06);
+			border-color: rgba($aurora-color, 0.24);
+			background: rgba($aurora-color, 0.08);
 		}
 
 		.npm-pkg-name {
-			color: #e06c75cc;
+			color: #e88b92;
 		}
 
 		.npm-pkg-colon {
@@ -84,10 +106,10 @@ body.dark {
 	.my-blogs {
 		.single-item {
 			background-color: #161b22;
-			border-color: #21262d;
+			border-color: #30363d;
 
 			hr {
-				border-color: #21262d;
+				border-color: #30363d;
 			}
 		}
 	}
@@ -95,7 +117,7 @@ body.dark {
 	.qualifications {
 		.timeline-content {
 			background-color: #161b22;
-			border-color: #21262d;
+			border-color: #30363d;
 		}
 
 		.promotion-track .promotion-role::before {
@@ -103,14 +125,10 @@ body.dark {
 		}
 	}
 
-	.contact-me .contact-information {
-		border-color: #21262d;
-	}
-
 	input.form-control,
 	textarea.form-control {
 		background: #161b22;
-		border-color: #21262d;
+		border-color: #30363d;
 		color: #c9d1d9;
 
 		&::placeholder {
@@ -131,13 +149,14 @@ body.dark {
 	line-height: 1;
 
 	svg {
+		// The icon is swapped on click, which would count as a new hover.
+		pointer-events: none;
 		width: 30px;
 		height: 30px;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		fill: none;
 		stroke-width: 2px;
-		cursor: pointer;
 
 		&.sun {
 			stroke: #f0c644;

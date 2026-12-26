@@ -1,26 +1,45 @@
-import { BsCodeSlash } from 'react-icons/bs';
-import { AiTwotoneHeart } from 'react-icons/ai';
+import { AiFillHeart } from 'react-icons/ai';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '../components/ColorIcons';
+import DeskArt from '../components/DeskArt';
+import CONFIG from '../constants/config';
 
 function Footer() {
-	const currentYear = new Date().getFullYear();
-
 	return (
-		<footer className='py-4 nice-shadow text-center text-muted'>
+		<footer className='site-footer'>
 			<div className='container'>
-				Copyright &copy; 2021-<span>{currentYear}</span> All rights reserved
-				<span className='mx-2 d-none d-md-inline-block'>|</span>
-				<span className='d-block d-md-inline-block'></span>
-				<BsCodeSlash className='fs-5' />
-				<span className='mx-1'>with</span>
-				<AiTwotoneHeart className='fs-5 heart-icon' /> by{' '}
-				<a
-					className='bg-underline'
-					href='https://github.com/Mohammed-Taysser'
-					target='_blank'
-					rel='noopener noreferrer'
-				>
-					Mohammed Taysser
-				</a>
+				<DeskArt />
+				<div className='footer-row'>
+					<p className='mb-0'>
+						&copy; 2021-{new Date().getFullYear()} Mohammed Taysser
+					</p>
+					<div className='footer-links'>
+						<a
+							href={CONFIG.urls.linkedin}
+							target='_blank'
+							rel='noopener noreferrer'
+							aria-label='Visit my LinkedIn profile'
+						>
+							<LinkedInIcon />
+						</a>
+						<a
+							href={CONFIG.urls.github}
+							target='_blank'
+							rel='noopener noreferrer'
+							aria-label='Visit my GitHub profile'
+						>
+							<GitHubIcon />
+						</a>
+						<a
+							href={`mailto:${CONFIG.emails.gmail}`}
+							aria-label='Send me an email'
+						>
+							<MailIcon />
+						</a>
+					</div>
+					<p className='footer-made mb-0'>
+						Built with <AiFillHeart className='heart-icon' /> and coffee
+					</p>
+				</div>
 			</div>
 		</footer>
 	);

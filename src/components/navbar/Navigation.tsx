@@ -15,11 +15,8 @@ function Navigation() {
 
 			<li className='nav-item'>
 				<a
-					className='bubbly-btn '
+					className='bubbly-btn is-live'
 					href={CONFIG.urls.cv}
-					target='_blank'
-					rel='noopener noreferrer'
-					download=''
 				>
 					Download CV
 				</a>
