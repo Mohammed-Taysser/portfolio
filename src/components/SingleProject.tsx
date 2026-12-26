@@ -1,15 +1,39 @@
+import { FiImage } from 'react-icons/fi';
 import { LANGUAGES } from '../constants';
 
-function SingleProject(props: { project: SingleProject }) {
+function SingleProject(props: {
+	project: SingleProject;
+	onOpenGallery: (project: SingleProject) => void;
+}) {
+	const { gallery } = props.project;
+	const cover = (
+		<img
+			className='img-fluid rounded-top'
+			src={props.project.img}
+			alt={props.project.title}
+			loading='lazy'
+		/>
+	);
+
 	return (
 		<div className='single-item nice-shadow'>
 			<div className='img'>
-				<img
-					className='img-fluid rounded-top'
-					src={props.project.img}
-					alt={props.project.title}
-					loading='lazy'
-				/>
+				{gallery ? (
+					<button
+						className='gallery-trigger'
+						type='button'
+						onClick={() => props.onOpenGallery(props.project)}
+						aria-label={`View ${gallery.length} screenshots of ${props.project.title}`}
+					>
+						{cover}
+						<span className='gallery-overlay'>View screenshots</span>
+						<span className='gallery-badge'>
+							<FiImage /> {gallery.length}
+						</span>
+					</button>
+				) : (
+					cover
+				)}
 			</div>
 			<div className='content px-3 py-2 rounded'>
 				{props.project.urls.demo ? (
@@ -36,12 +60,12 @@ function SingleProject(props: { project: SingleProject }) {
 							<div className='col-auto' key={tag}>
 								<span
 									data-bs-toggle='tooltip'
-									role='tooltip'
+									role='img'
 									data-bs-placement='top'
 									title={skill.title}
 									aria-label={skill.title}
 								>
-									<skill.icon.name {...skill.icon.props} size={18} />
+									<skill.icon.name {...skill.icon.props} aria-hidden size={18} />
 								</span>
 							</div>
 						);
@@ -57,7 +81,7 @@ function SingleProject(props: { project: SingleProject }) {
 							target='_blank'
 							rel='noopener noreferrer'
 						>
-							Live Demo
+							{props.project.demoLabel ?? 'Live Demo'}
 						</a>
 					)}
 					{props.project.urls.github && (
@@ -67,7 +91,7 @@ function SingleProject(props: { project: SingleProject }) {
 							target='_blank'
 							rel='noopener noreferrer'
 						>
-							Github Link
+							GitHub
 						</a>
 					)}
 				</div>
