@@ -3,16 +3,36 @@
 	<head>
 		<meta charset="UTF-8" />
 
-		<title>Mohammed Taysser | Software Engineer</title>
+		<!-- Before any stylesheet, so a dark visitor never sees a light flash -->
+		<script>
+			(() => {
+				let saved;
+				try {
+					saved = localStorage.getItem('theme');
+				} catch {
+					// Storage can be blocked by the browser.
+				}
+				const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+				if (!(saved ? saved === 'dark' : systemDark)) return;
+
+				new MutationObserver((_, observer) => {
+					if (!document.body) return;
+					document.body.classList.add('dark');
+					observer.disconnect();
+				}).observe(document.documentElement, { childList: true });
+			})();
+		</script>
+
+		<title>Mohammed Taysser | Full-Stack Developer</title>
 
 		<meta
 			name="description"
-			content="Software Engineer with 4+ years of experience building production web platforms across ERP, logistics, POS, HR, and e-commerce domains. Strong background in React, TypeScript, Node.js, and modern frontend architecture."
+			content="Full-stack developer with 5+ years of experience building production web platforms across fintech, ERP, logistics, POS, HR, and e-commerce domains. Strong background in React, Next.js, TypeScript, Node.js, and NestJS."
 		/>
 		<meta name="author" content="Mohammed Taysser" />
 		<meta
 			name="keywords"
-			content="Mohammed Taysser, Software Engineer, React, TypeScript, Node.js, Next.js, Express, MongoDB, PostgreSQL, GraphQL, Redux, Tailwind CSS, Bootstrap, SCSS, Docker, Full-Stack Developer, Frontend Developer, Portfolio"
+			content="Mohammed Taysser, Software Engineer, React, TypeScript, Node.js, NestJS, Next.js, Express, Kafka, MongoDB, PostgreSQL, GraphQL, Redux, Tailwind CSS, Bootstrap, SCSS, Docker, React Native, Electron, Full-Stack Developer, Frontend Developer, Portfolio"
 		/>
 
 		<!-- To run web application in full-screen-->
@@ -34,62 +54,94 @@
 		<meta name="robots" content="index, follow" />
 		<link
 			rel="canonical"
-			href="https://mohammed-taysser.github.io/portfolio"
+			href="https://mohammed-taysser.github.io/portfolio/"
 		/>
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
 		<meta
 			property="og:url"
-			content="https://mohammed-taysser.github.io/portfolio"
+			content="https://mohammed-taysser.github.io/portfolio/"
 		/>
 		<meta
 			property="og:title"
-			content="Mohammed Taysser | Software Engineer"
+			content="Mohammed Taysser | Full-Stack Developer"
 		/>
 		<meta
 			property="og:description"
-			content="Software Engineer with 4+ years of experience building production web platforms. React, TypeScript, Node.js, and modern frontend architecture."
+			content="Full-stack developer with 5+ years of experience building production web platforms. React, Next.js, TypeScript, Node.js, and NestJS."
 		/>
 		<meta
 			property="og:image"
-			content="https://mohammed-taysser.github.io/portfolio/favicon-full.png"
+			content="https://mohammed-taysser.github.io/portfolio/og-image.jpg"
+		/>
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Mohammed Taysser, full-stack developer, with screenshots of recent projects"
 		/>
 
 		<!-- Twitter -->
-		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta
 			name="twitter:title"
-			content="Mohammed Taysser | Software Engineer"
+			content="Mohammed Taysser | Full-Stack Developer"
 		/>
 		<meta
 			name="twitter:description"
-			content="Software Engineer with 4+ years of experience building production web platforms. React, TypeScript, Node.js, and modern frontend architecture."
+			content="Full-stack developer with 5+ years of experience building production web platforms. React, Next.js, TypeScript, Node.js, and NestJS."
 		/>
 		<meta
 			name="twitter:image"
-			content="https://mohammed-taysser.github.io/portfolio/favicon-full.png"
+			content="https://mohammed-taysser.github.io/portfolio/og-image.jpg"
 		/>
 
-		<!-- Google Analytics 4 -->
-		<script
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"
-		></script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Mohammed Taysser",
+				"jobTitle": "Full-Stack Developer",
+				"url": "https://mohammed-taysser.github.io/portfolio/",
+				"image": "https://mohammed-taysser.github.io/portfolio/og-image.jpg",
+				"sameAs": [
+					"https://github.com/Mohammed-Taysser",
+					"https://www.linkedin.com/in/mohammed-taysser",
+					"https://dev.to/mohammedtaysser",
+					"https://medium.com/@mohammed-taysser"
+				],
+				"knowsAbout": ["Node.js", "NestJS", "React", "Next.js", "TypeScript", "PostgreSQL"]
+			}
+		</script>
+
+		<!-- Google Analytics 4, loaded after the page so it does not slow it down -->
 		<script>
+			const GA_ID = '%VITE_GA_MEASUREMENT_ID%';
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
 				dataLayer.push(arguments);
 			}
-			gtag('js', new Date());
-			gtag('config', '%VITE_GA_MEASUREMENT_ID%');
+			if (GA_ID.startsWith('G-')) {
+				gtag('js', new Date());
+				gtag('config', GA_ID);
+				window.addEventListener('load', () =>
+					setTimeout(() => {
+						const script = document.createElement('script');
+						script.async = true;
+						script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+						document.head.append(script);
+					}, 1500)
+				);
+			}
 		</script>
 
 		<!-- google fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Lavishly+Yours&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lavishly+Yours&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
 			rel="stylesheet"
 		/>
 	</head>

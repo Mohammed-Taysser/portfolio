@@ -15,44 +15,28 @@ const defaultValue: ThemeContextType = {
 const ThemeContext = React.createContext(defaultValue);
 
 function ThemeProvider(props: { children: React.ReactNode }) {
-	const [theme, setTheme] = useState<ThemeLabel>(() => {
-		const storedTheme = localStorage.getItem('theme');
-
-		return storedTheme === 'light' || storedTheme === 'dark'
-			? storedTheme
-			: 'light';
-	});
+	// index.html sets the class before the first paint, from the saved choice or the system.
+	const [theme, setTheme] = useState<ThemeLabel>(() =>
+		document.body.classList.contains('dark') ? 'dark' : 'light'
+	);
 
 	useEffect(() => {
-		if (theme === 'light') {
-			document.body.classList.remove('dark');
-			localStorage.setItem('theme', 'light');
-		} else {
-			document.body.classList.add('dark');
-			localStorage.setItem('theme', 'dark');
+		document.body.classList.toggle('dark', theme === 'dark');
+	}, [theme]);
+
+	const toggleTheme = useCallback(() => {
+		const next = theme === 'light' ? 'dark' : 'light';
+		setTheme(next);
+		try {
+			localStorage.setItem('theme', next);
+		} catch {
+			// Storage can be blocked by the browser.
 		}
-	}, []);
-
-	const setRealTheme = useCallback((themeValue: ThemeLabel = 'light') => {
-		if (themeValue === 'light') {
-			document.body.classList.remove('dark');
-			localStorage.setItem('theme', 'light');
-		} else {
-			document.body.classList.add('dark');
-			localStorage.setItem('theme', 'dark');
-		}
-		setTheme(themeValue);
-	}, []);
-
-	const toggleTheme = () => {
-		const themeValue = theme === 'light' ? 'dark' : 'light';
-
-		setRealTheme(themeValue);
-	};
+	}, [theme]);
 
 	const value = useMemo(
-		() => ({ theme, setTheme: setRealTheme, toggleTheme }),
-		[theme]
+		() => ({ theme, setTheme, toggleTheme }),
+		[theme, toggleTheme]
 	);
 
 	return (
