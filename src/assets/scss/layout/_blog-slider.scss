@@ -1,0 +1,95 @@
+@use '../helpers/variables' as *;
+
+.blog-bar {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	color: #5b6673;
+
+	strong {
+		color: var(--aurora-text);
+	}
+}
+
+.blog-arrows {
+	display: flex;
+	gap: 8px;
+
+	button {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border: 1px solid #dfe9e5;
+		border-radius: 12px;
+		background-color: #fff;
+		color: var(--aurora-text);
+		font-size: 1.3rem;
+		transition: background-color 0.2s, color 0.2s;
+
+		&:hover {
+			background-color: var(--aurora-fill);
+			color: #fff;
+		}
+
+		&:focus-visible {
+			outline: 3px solid rgba($aurora-color, 0.5);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.blog-viewport {
+	position: relative;
+	z-index: 1;
+	margin: 0 -12px;
+	// Leaves room for the card shadows and the hover lift.
+	padding: 14px 0 28px;
+	overflow: hidden;
+}
+
+.blog-track {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	touch-action: pan-y pinch-zoom;
+	cursor: grab;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.blog-slide {
+	flex: 0 0 33.3333%;
+	min-width: 0;
+	padding: 0 12px;
+
+	@media (max-width: 991.98px) {
+		flex-basis: 50%;
+	}
+
+	// The next card peeks in, so it is clear the row can be swiped.
+	@media (max-width: 767.98px) {
+		flex-basis: 88%;
+	}
+}
+
+body.dark {
+	.blog-bar {
+		color: #b4bec9;
+	}
+
+	.blog-arrows button {
+		border-color: #30363d;
+		background-color: #161b22;
+
+		&:hover {
+			background-color: var(--aurora-fill);
+		}
+	}
+}
